@@ -1,0 +1,38 @@
+{
+  "name": "nanopub_controlled_predicate_map",
+  "version": "1.0",
+  "description": "将断言 relation 值映射到受控 RDF 谓词 IRI（ro:/biolink:/sio:/schema: 等命名空间）。predicate 为断言图主谓词；relation 值越界时由 nanopub_toolkit.py 报 HARD_ERROR 或降级为 schema:mentions 并写入 rejected 原因。",
+  "prefixes": {
+    "ro": "http://purl.obolibrary.org/obo/",
+    "biolink": "https://w3id.org/biolink/vocab/",
+    "sio": "http://semanticscience.org/resource/",
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/"
+  },
+  "map": {
+    "increases":        {"predicate": "ro:RO_0002213", "label": "positively regulates", "notes": "数值或表达上升；如需更强因果再选 causes"},
+    "decreases":        {"predicate": "ro:RO_0002212", "label": "negatively regulates", "notes": "数值或表达下降"},
+    "causes":           {"predicate": "sio:SIO_000266", "label": "is cause of", "notes": "A 导致 B"},
+    "caused_by":        {"predicate": "biolink:caused_by", "label": "caused by", "notes": "B 由 A 引起"},
+    "inhibits":         {"predicate": "ro:RO_0002212", "label": "negatively regulates", "notes": "抑制活性/表达/功能"},
+    "activates":        {"predicate": "ro:RO_0002213", "label": "positively regulates", "notes": "激活活性或通路"},
+    "promotes":         {"predicate": "ro:RO_0002213", "label": "positively regulates", "notes": "促进（正向但未必直接因果）"},
+    "suppresses":       {"predicate": "ro:RO_0002212", "label": "negatively regulates", "notes": "抑制表达/表型/过程"},
+    "regulates":        {"predicate": "biolink:regulates", "label": "regulates", "notes": "方向未指明"},
+    "expresses":        {"predicate": "ro:RO_0002206", "label": "expresses", "notes": "A 表达/产生 B"},
+    "associated_with":  {"predicate": "biolink:associated_with", "label": "associated with", "notes": "相关不等于因果"},
+    "correlates_with":  {"predicate": "sio:SIO_000204", "label": "correlates with", "notes": "相关（含方向）"},
+    "contains":         {"predicate": "ro:BFO_0000051", "label": "has part", "notes": "A 含 B（成分/结构/数据）"},
+    "part_of":          {"predicate": "ro:BFO_0000050", "label": "part of", "notes": "A 属于 B"},
+    "is_a":             {"predicate": "rdf:type", "label": "is a", "notes": "分类陈述"},
+    "has_property":     {"predicate": "sio:SIO_000008", "label": "has attribute", "notes": "A 有性质 B"},
+    "equals":           {"predicate": "sio:SIO_000226", "label": "is equal to", "notes": "A 等于 B"},
+    "greater_than":     {"predicate": "sio:SIO_000344", "label": "is greater than", "notes": "A > B"},
+    "less_than":        {"predicate": "sio:SIO_000345", "label": "is less than", "notes": "A < B"},
+    "measured_as":      {"predicate": "sio:SIO_000216", "label": "is measured in", "notes": "A 以 B 度量"},
+    "located_in":       {"predicate": "ro:RO_0001025", "label": "located in", "notes": "A 定位于 B"},
+    "reports":          {"predicate": "cito:citesForInformation", "label": "cites for information", "notes": "文献/作者作为主语报告 B"},
+    "concludes":        {"predicate": "cito:citesAsEvidence", "label": "cites as evidence", "notes": "结论性引用/综合"},
+    "other":            {"predicate": "schema:mentions", "label": "mentions", "notes": "其它未列关系；必须在 notes 说明"}
+  }
+}

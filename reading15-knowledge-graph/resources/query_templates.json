@@ -1,0 +1,34 @@
+{
+  "name": "kg_query_templates",
+  "version": "1.1",
+  "description": "query --auto 自动执行的 4 条确定性查询（无需手写 query_specs.json）。每条结果都带节点/边证据（source_id + paragraph_id + quote）。Q4 优先做跨篇同名 alias 检测（多个未合并实体 → status:ambiguous 防静默合并），无别名候选时回退 verify_relation（无证据 → indeterminate）。",
+  "auto_queries": [
+    {
+      "id": "q1",
+      "type": "compare",
+      "question": "哪些 compare/outperform/contradict 关系跨篇，各自的适用条件是什么？"
+    },
+    {
+      "id": "q2",
+      "type": "path",
+      "question": "图中真实存在的多跳证据路径（>=2 hop）是什么？"
+    },
+    {
+      "id": "q3",
+      "type": "neighborhood",
+      "question": "核心枢纽节点及其一阶邻域是什么？"
+    },
+    {
+      "id": "q4",
+      "type": "alias|verify_relation",
+      "question": "跨篇同名实体是否还有未合并（ambiguous）的？若无，候选关系是否有接地证据？"
+    }
+  ],
+  "manual_query_types": {
+    "neighbors": {"args": {"node": "节点id"}, "description": "某节点邻域（兼容旧模板）"},
+    "edges_by_relation": {"args": {"relation": "关系类型"}, "description": "所有指定关系类型的边"},
+    "nodes_by_type": {"args": {"entity_type": "节点类型"}, "description": "所有指定类型的节点"},
+    "paths": {"args": {"source": "起点id", "target": "终点id"}, "description": "两点间多跳路径"},
+    "cross_paper": {"args": {}, "description": "证据跨两篇来源的节点"}
+  }
+}

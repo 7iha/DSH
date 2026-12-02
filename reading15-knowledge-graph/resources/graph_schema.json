@@ -1,0 +1,52 @@
+{
+  "name": "kg_graph_schema",
+  "version": "1.1",
+  "description": "result.json 直连图谱 schema。kg_engine.py 的 align/query/audit 直接解包 result.json 常见别名键（graph/knowledge_graph/kg 或顶层 nodes/edges；entities/relations 同义），不要求先写私有 graph.json。每个节点/边必须有证据绑定，证据回到 source_id + paragraph_id(JATS) + 原文短引。",
+  "result": {
+    "case_id": {"type": "同 /input/case.json 的值与类型", "required": true},
+    "status": {"type": "string", "enum": ["completed", "partial", "unverifiable", "refused"], "required": true},
+    "status_detail": {"type": "string", "required": false, "description": "非 completed 时说明原因与可人工接管位置"},
+    "output_contract_fields": {"type": "any", "required": true, "description": "逐字段覆盖 case.json output_contract"},
+    "graph_alias_keys": ["graph", "knowledge_graph", "kg", "kg_graph", "graph_data", "graph_json"],
+    "queries": {"type": "array", "required": true, "description": "至少 3 个实际执行查询（query --auto 自动回写 4 个）"},
+    "alignment": {"type": "object", "required": true, "description": "merges[]（合并依据）与 do_not_merge[]（不得合并理由）"},
+    "sources": {"type": "array", "required": true},
+    "uncertainty": {"type": "array", "required": true},
+    "change_records": {"type": "array", "required": true}
+  },
+  "node": {
+    "id": {"type": "string", "required": true, "aliases": ["node_id", "key", "entity_id", "uid"]},
+    "name": {"type": "string", "required": true, "aliases": ["label", "surface_form", "title", "entity", "canonical_name"]},
+    "entity_type": {"type": "string", "required": true, "aliases": ["type", "category", "kind", "node_type", "label_type"]},
+    "sources": {"type": "array", "required": true, "aliases": ["evidence", "evidences", "provenance", "references"], "description": "证据绑定数组，至少 1 条"},
+    "aliases": {"type": "array", "required": false},
+    "merge_basis": {"type": "string", "required": false, "description": "合并依据；拿不准就保留两个节点"},
+    "conflicts": {"type": "array", "required": false},
+    "notes": {"type": "string", "required": false}
+  },
+  "edge": {
+    "id": {"type": "string", "required": true, "aliases": ["edge_id", "key", "uid"]},
+    "source": {"type": "string", "required": true, "aliases": ["src", "from", "head", "start", "source_node"]},
+    "target": {"type": "string", "required": true, "aliases": ["tgt", "to", "tail", "end", "target_node", "dest"]},
+    "relation": {"type": "string", "required": true, "aliases": ["type", "relation_type", "predicate", "rel", "label"]},
+    "condition": {"type": "string", "required": false, "description": "关系适用条件/范围；跨篇数值不得合成一条"},
+    "sources": {"type": "array", "required": true, "aliases": ["evidence", "evidences", "provenance", "references"]},
+    "notes": {"type": "string", "required": false}
+  },
+  "evidence_binding": {
+    "source_id": {"type": "string", "required": true, "aliases": ["paper_id", "doc_id", "paper", "document"]},
+    "paragraph_id": {"type": "string", "required": true, "aliases": ["para_id", "pid", "paragraph", "location", "locator"], "description": "JATS 段落 ID，不是 PDF 页码；page_1/pdf_page 会被判为伪造页码"},
+    "quote": {"type": "string", "required": true, "aliases": ["text", "excerpt", "evidence_text", "snippet", "content"], "description": "原文真实子串"},
+    "surface_form": {"type": "string", "required": true, "aliases": ["surface", "mention", "form", "name"], "description": "仅节点必填；原文中该实体的字面表述"},
+    "stance": {"type": "string", "required": true, "enum": ["self", "attributed"]},
+    "evidence_kind": {"type": "string", "required": true, "enum": ["direct", "indirect"]}
+  },
+  "alignment": {
+    "merges": {"description": "跨篇候选同一概念的合并记录；不强迫别名合并，每条必须有依据"},
+    "do_not_merge": {"description": "不得合并的冲突/不同对象记录（同名不同物、条件不同等）"}
+  },
+  "mention_grounding": {
+    "normalization": ["希腊字母 α↔alpha", "上下标 CO₂↔CO2", "连字符与复数", "大小写"],
+    "thresholds": {"gte_0.75": "ok 通过", "0.50_to_0.75": "REVIEW_WARN 提示复核", "lt_0.50": "HARD_ERROR unmentioned_hallucinated_node"}
+  }
+}

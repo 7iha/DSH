@@ -1,0 +1,15 @@
+{
+  "name": "kg_relation_vocab",
+  "version": "1.0",
+  "description": "知识图谱关系类型受控词表。每条边的 relation 必须取自 relations[].value；direction 方向与原文一致，适用条件写在 edge.condition。越界会被 kg_engine.py audit 判为 HARD_ERROR。",
+  "relations": [
+    {"value": "use", "definition": "A 使用/采用 B（方法、材料、指标、数据集）", "direction": "A→B", "example": "本研究 使用 随机森林"},
+    {"value": "compare", "definition": "A 与 B 比较（比较关系本身，不含胜负结论）", "direction": "A→B", "example": "方法A 与 方法B 比较"},
+    {"value": "outperform", "definition": "A 优于/胜过 B（比较类结论，须带适用条件）", "direction": "A→B", "example": "Resin-A 在抗拉强度上 优于 Resin-B"},
+    {"value": "support", "definition": "A 支持/佐证 B（结论、主张或发现）", "direction": "A→B", "example": "实验1 支持 结论C"},
+    {"value": "contradict", "definition": "A 与 B 矛盾/冲突（跨篇冲突必须保留，不得合并）", "direction": "A↔B", "example": "结论A 与 结论B 矛盾"},
+    {"value": "proposes", "definition": "A 提出/报告 B（作者或研究作为主语）", "direction": "A→B", "example": "作者 提出 新流程"},
+    {"value": "measured_by", "definition": "A 以 B 度量/评估（指标绑定）", "direction": "A→B", "example": "性能 以 F1 度量"},
+    {"value": "other", "definition": "其它未列关系；必须在 edge.notes 说明具体关系", "direction": "自述", "example": "需在 notes 说明"}
+  ]
+}

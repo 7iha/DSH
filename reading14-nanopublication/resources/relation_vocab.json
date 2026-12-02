@@ -1,0 +1,31 @@
+{
+  "name": "nanopub_relation_vocab",
+  "version": "2.0",
+  "description": "受控关系类型词表：每条断言必须从 relations[].value 中选一个作为 assertion.relation。predicate_uri 为导出到 RDF 时的受控谓词 IRI（与 resources/predicate_map.json 一致；predicate_map 优先）。direction 表示主语到宾语的关系方向。",
+  "relations": [
+    {"value": "increases", "definition": "A 提高/上调/增加 B（数值或表达上升）", "direction": "A→B 上升", "predicate_uri": "ro:RO_0002213", "example": "药物X 增加 细胞凋亡率"},
+    {"value": "decreases", "definition": "A 降低/下调/减少 B（数值或表达下降）", "direction": "A→B 下降", "predicate_uri": "ro:RO_0002212", "example": "抑制剂 降低 肿瘤生长"},
+    {"value": "causes", "definition": "A 导致/引起/促使 B 发生（因果）", "direction": "A→B 因果", "predicate_uri": "sio:SIO_000266", "example": "突变 导致 蛋白失活"},
+    {"value": "caused_by", "definition": "B 由 A 引起（反向因果）", "direction": "B←A 因果", "predicate_uri": "biolink:caused_by", "example": "蛋白失活 由 突变 引起"},
+    {"value": "inhibits", "definition": "A 抑制/阻断 B 的活性、表达或功能", "direction": "A→B 抑制", "predicate_uri": "ro:RO_0002212", "example": "化合物 抑制 激酶活性"},
+    {"value": "activates", "definition": "A 激活/启动 B 的活性或通路", "direction": "A→B 激活", "predicate_uri": "ro:RO_0002213", "example": "配体 激活 受体"},
+    {"value": "promotes", "definition": "A 促进/推进 B（正向但未必是直接因果）", "direction": "A→B 促进", "predicate_uri": "ro:RO_0002213", "example": "因子 促进 转移"},
+    {"value": "suppresses", "definition": "A 抑制/压制 B（表达、表型或过程）", "direction": "A→B 抑制", "predicate_uri": "ro:RO_0002212", "example": "miRNA 抑制 靶基因表达"},
+    {"value": "regulates", "definition": "A 调控 B（方向未指明或混合）", "direction": "A→B 调控", "predicate_uri": "biolink:regulates", "example": "转录因子 调控 通路"},
+    {"value": "expresses", "definition": "A 表达/产生/分泌 B（分子、蛋白、因子）", "direction": "A→B 表达", "predicate_uri": "ro:RO_0002206", "example": "肿瘤 表达 PD-L1"},
+    {"value": "associated_with", "definition": "A 与 B 相关/关联（相关不等于因果）", "direction": "A↔B 相关", "predicate_uri": "biolink:associated_with", "example": "吸烟 与 肺癌风险 相关"},
+    {"value": "correlates_with", "definition": "A 与 B 呈相关（含正/负相关方向）", "direction": "A↔B 相关", "predicate_uri": "sio:SIO_000204", "example": "表达量 与 预后 负相关"},
+    {"value": "contains", "definition": "A 含有/包含 B（成分、结构、数据集）", "direction": "A 包含 B", "predicate_uri": "ro:BFO_0000051", "example": "材料 含有 纳米颗粒"},
+    {"value": "part_of", "definition": "A 是 B 的一部分/组成 B", "direction": "A 属于 B", "predicate_uri": "ro:BFO_0000050", "example": "亚基 是 复合物 的一部分"},
+    {"value": "is_a", "definition": "A 是 B 的类别/属于 B 类（分类陈述）", "direction": "A 属于 B", "predicate_uri": "rdf:type", "example": "BCL2 是 抗凋亡蛋白"},
+    {"value": "has_property", "definition": "A 具有性质/特征 B", "direction": "A 有性质 B", "predicate_uri": "sio:SIO_000008", "example": "突变体 具有 耐药性"},
+    {"value": "equals", "definition": "A 等于 B（数值或概念恒等）", "direction": "A=B", "predicate_uri": "sio:SIO_000226", "example": "测量值 等于 理论值"},
+    {"value": "greater_than", "definition": "A 大于 B（数量比较）", "direction": "A>B", "predicate_uri": "sio:SIO_000344", "example": "实验组 大于 对照组"},
+    {"value": "less_than", "definition": "A 小于 B（数量比较）", "direction": "A<B", "predicate_uri": "sio:SIO_000345", "example": "处理组 小于 未处理组"},
+    {"value": "measured_as", "definition": "A 以 B 度量/测得为 B（方法与结果量）", "direction": "A 以 B 度量", "predicate_uri": "sio:SIO_000216", "example": "活性 以 IC50 度量"},
+    {"value": "located_in", "definition": "A 位于/定位于 B（位置、组织、亚细胞）", "direction": "A 位于 B", "predicate_uri": "ro:RO_0001025", "example": "蛋白 定位于 细胞核"},
+    {"value": "reports", "definition": "A 报告/声称/发现 B（作者或文献作为主语）", "direction": "A 报告 B", "predicate_uri": "cito:citesForInformation", "example": "作者 报告 有效率为 80%"},
+    {"value": "concludes", "definition": "A 得出结论 B（研究结论，通常为间接综合）", "direction": "A 结论为 B", "predicate_uri": "cito:citesAsEvidence", "example": "作者 得出结论 机制成立"},
+    {"value": "other", "definition": "其它未列出的关系；必须在 assertion.notes 说明具体关系", "direction": "自述", "predicate_uri": "schema:mentions", "example": "需在 notes 说明"}
+  ]
+}

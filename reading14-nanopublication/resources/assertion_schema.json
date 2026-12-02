@@ -1,0 +1,25 @@
+{
+  "name": "nanopub_assertion_schema",
+  "version": "2.0",
+  "description": "每条科研断言/claims 的字段字典。下游程序按此结构解析 nanopublications/claims/assertions 数组。required=true 的字段缺失会被 nano_check.py 判为 HARD_ERROR。evidence_type 区分 direct_evidence(直接证据)/inference(推论)/citation_background(引用背景)；conditions 保留限定条件。",
+  "fields": {
+    "id": {"type": "string", "required": true, "description": "断言在文件内的唯一标识，如 a1、a2；用于证据/来源/去重互相引用。"},
+    "unit_id": {"type": "string", "required": false, "description": "指向 nano_split.py 产出 units.json 中候选单位的 id（可空）。"},
+    "source_id": {"type": "string", "required": false, "description": "指向导出文件 sources[] 中来源对象的 id（可空，缺失时默认第一个来源）。"},
+    "subject": {"type": "string", "required": true, "description": "断言主语实体，尽量短，不含谓词与限定语。"},
+    "predicate": {"type": "string", "required": true, "description": "自然语言谓词短语，如 '降低'、'与…相关'，与 relation 一致。"},
+    "object": {"type": "string", "required": true, "description": "断言宾语实体或数值，尽量短。"},
+    "relation": {"type": "string", "required": true, "description": "受控关系类型，必须取自 relation_vocab.json 的 relations[].value；导出时映射为 predicate_uri。"},
+    "qualifier": {"type": "string", "required": false, "description": "条件与限定范围（细胞系、剂量、时间点、比较对象、in vitro/in vivo）。保留原文限定，缺失时应记为推断或未验证。"},
+    "conditions": {"type": "string", "required": false, "description": "V4 规范化字段：与 qualifier 同义；保留限定条件，未报告时写 not_reported。"},
+    "evidence_type": {"type": "string", "required": false, "enum": ["direct_evidence", "inference", "citation_background"], "description": "direct_evidence=原文直接陈述该断言；inference=由原文多句/图表综合推论；citation_background=引用背景（前人工作/背景陈述）。"},
+    "evidence": {"type": "object", "required": true, "description": "最小充分证据片段与位置。", "fields": {
+      "quote": {"type": "string", "required": true, "description": "逐字复制的最小证据片段；必须是来源文本的真实子串（忽略空白差异；跨行连字符/希腊字母/上下标宽容归一）。"},
+      "locator": {"type": "string", "required": true, "description": "原文位置，如 'p3 / para2 / sent2' 或 'p2 §Results'；能据此回到原文。"},
+      "kind": {"type": "string", "required": true, "enum": ["direct", "indirect"], "description": "direct=原文直接陈述；indirect=由原文综合推论（与 evidence_type 并行保留）。"}
+    }},
+    "status": {"type": "string", "required": true, "enum": ["reported", "inferred", "unverified"], "description": "reported=原文报告；inferred=由原文推断；unverified=未报告/无法判断。"},
+    "confidence_basis": {"type": "array", "required": false, "description": "置信依据列表，如 '原文直接陈述'、'统计显著 p<0.05'、'图3 支持'、'样本量 n=6'。"},
+    "notes": {"type": "string", "required": false, "description": "补充说明；relation=other 时必须在此说明具体关系。"}
+  }
+}

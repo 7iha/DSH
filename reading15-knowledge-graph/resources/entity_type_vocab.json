@@ -1,0 +1,14 @@
+{
+  "name": "kg_entity_type_vocab",
+  "version": "1.0",
+  "description": "知识图谱节点类型受控词表。每个节点的 entity_type 必须取自 entity_types[].value；越界会被 kg_engine.py audit 判为 HARD_ERROR。",
+  "entity_types": [
+    {"value": "researcher", "definition": "研究者/作者/机构人物（区分作者自述与他人转述）", "example": "Zhang et al. 提出…"},
+    {"value": "material", "definition": "材料/样品/化合物/数据集/模型实例/系统", "example": "Resin-A、BERT-base、样本集 D"},
+    {"value": "method", "definition": "方法/算法/流程/协议/处理步骤", "example": "随机森林、退火工艺"},
+    {"value": "task", "definition": "任务/问题/应用场景/研究目标", "example": "文本分类、抗拉强度预测"},
+    {"value": "metric", "definition": "指标/评价量/测量量/性能量", "example": "F1、tensile strength、IC50"},
+    {"value": "conclusion", "definition": "结论/主张/发现/科学命题", "example": "A 优于 B"},
+    {"value": "other", "definition": "其它未列类型；需在 node.notes 说明具体类型", "example": "需在 notes 说明"}
+  ]
+}

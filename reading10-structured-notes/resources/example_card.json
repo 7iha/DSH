@@ -1,0 +1,16 @@
+{
+  "_note": "EXAMPLE only. 示意论文卡片，字段值均为虚构示例，不是任何正式案例答案。",
+  "paper_id": "EXAMPLE-PAPER-000",
+  "paper_card": {
+    "research_question": "示例问题：某变量 X 对结果 Y 是否有正向作用（示意）",
+    "data": "示例：n=120 的合成数据（示意）",
+    "method_conditions": "示例：某方法在特定条件下成立（示意）",
+    "main_findings": "示例：主要发现含示意数值（示意）",
+    "limitations": "示例：样本代表性受限（示意）",
+    "not_reported": ["示例：未报告长程效果（示意）"],
+    "comparability_note": "示例：按样本量与主要指标可与同领域论文并排比较（示意）",
+    "provenance_role": "author_work",
+    "locator": "EXAMPLE-para001",
+    "quote": "示例原文短引（示意，非真实论文文本）"
+  }
+}
